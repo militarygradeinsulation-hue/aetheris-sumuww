@@ -268,3 +268,16 @@ AETHERIS_LAB = _replace(REGTEST, name='aetheris-lab', profile_id='aetheris-isola
                         address_hrp='aetherislab', message_magic=bytes.fromhex('a37e4101'))
 _NETWORKS[AETHERIS_LAB.name] = AETHERIS_LAB
 NETWORK_NAMES = tuple(_NETWORKS) + ('sumuww',)
+
+# Standalone successor to the temporary lab, using a separate genesis and identity.
+# No prior wallet balance, history, or allocation is imported.
+_observatory_message = b'Chain Observatory independent laboratory v1'
+_observatory_tx = Transaction(1, (TxInput(bytes(32), 0xffffffff, b'\x00' + _observatory_message),),
+                              (TxOutput(0, b'\x6a' + bytes([len(_observatory_message)]) + _observatory_message),))
+_observatory_root, _ = merkle_root([_observatory_tx.txid()])
+_observatory_header = Header(1, bytes(32), _observatory_root, GENESIS_TIME, REGTEST_BITS, 2)
+OBSERVATORY_LAB = _replace(REGTEST, name='observatory-lab', profile_id='observatory-isolated-lab-v1',
+                           genesis=Block(_observatory_header, (_observatory_tx,)),
+                           address_hrp='obslab', message_magic=bytes.fromhex('b74e4c01'))
+_NETWORKS[OBSERVATORY_LAB.name] = OBSERVATORY_LAB
+NETWORK_NAMES = tuple(_NETWORKS) + ('sumuww',)

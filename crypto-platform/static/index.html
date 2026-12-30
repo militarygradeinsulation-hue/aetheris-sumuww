@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chain Observatory — Crypto project intelligence</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="/" aria-label="Chain Observatory home"><span class="mark">◈</span><span>CHAIN<span class="brand-sub">OBSERVATORY</span></span></a>
+<nav aria-label="Main navigation">
+<p class="nav-label">Intelligence</p>
+<button class="nav active" data-page="scan" aria-current="page"><span class="nav-icon">⌕</span>Project scanner</button>
+<button class="nav" data-page="watch"><span class="nav-icon">◎</span>Watchlist<span class="nav-count" id="watch-count"></span></button>
+<button class="nav" data-page="market"><span class="nav-icon">▤</span>Project directory</button>
+<p class="nav-label">Network tools</p>
+<button class="nav" data-page="preview"><span class="nav-icon">↗</span>Transaction preview</button>
+<button class="nav" data-page="native"><span class="nav-icon">▧</span>Native explorer</button>
+<button class="nav" data-page="api"><span class="nav-icon">⌘</span>Developer API</button>
+</nav>
+<div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Read-only intelligence</strong><p>No signing or custody</p></div></div>
+</aside>
+<main id="main">
+<header class="topbar"><div><span class="eyebrow">Independent crypto intelligence</span></div><button class="btn secondary small" id="workspace-button">Create workspace</button></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="page-scan" class="page">
+<div class="page-heading"><div><p class="kicker">PROJECT INTELLIGENCE</p><h1>Know what you're interacting with.</h1><p class="lead">Inspect a contract or token mint using public blockchain evidence. No wallet connection required.</p></div><span class="pill"><span class="status-dot"></span>Read-only</span></div>
+<div class="panel accent">
+<h2>Scan a project</h2><p class="muted">Choose the chain and enter a public contract or mint address. Saved reports are accessible to anyone with the link.</p>
+<form id="scan-form" class="form scan-form"><label>Network<select name="chain" class="chain-select" required></select></label><label class="grow">Contract or mint address<input name="address" placeholder="Paste public address" autocomplete="off" spellcheck="false" required maxlength="100"></label><button class="btn primary" type="submit">Run scan <span aria-hidden="true">→</span></button></form>
+<div class="chain-pills"><span>Ethereum</span><span>Base</span><span>BNB Smart Chain</span><span>Solana</span></div>
+</div>
+<div id="scan-result" aria-live="polite">
+<div class="section-title"><h2>What we inspect</h2><span class="muted">Direct chain observations</span></div>
+<div class="feature-grid">
+<article class="panel feature"><span class="feature-icon">◈</span><h3>Administrative controls</h3><p>Observed ownership, freeze and mint authority, proxy administration and pause status.</p></article>
+<article class="panel feature"><span class="feature-icon">▥</span><h3>Supply & identity</h3><p>Token supply, decimals, bytecode fingerprint and chain-specific account evidence.</p></article>
+<article class="panel feature"><span class="feature-icon">◷</span><h3>Change history</h3><p>Save public evidence reports and monitor observable changes over time.</p></article>
+</div>
+<div class="caution">This is an evidence tool, not a guarantee of safety. Unknown findings remain unknown.</div>
+</div>
+</section>
+<section id="page-watch" class="page" hidden>
+<div class="page-heading"><div><p class="kicker">CONTINUOUS OBSERVATION</p><h1>Project watchlist</h1><p class="lead">Track changes in observed fields. Alerts reflect new evidence, not investment recommendations.</p></div></div>
+<div class="panel"><h2>Add an address</h2><form id="watch-form" class="form scan-form"><label>Network<select name="chain" class="chain-select" required></select></label><label class="grow">Address<input name="address" autocomplete="off" spellcheck="false" maxlength="100" required></label><button class="btn primary" type="submit">Add watch</button></form></div>
+<div class="section-title"><h2>Tracked projects</h2><button class="btn secondary small" id="reload-watch">Refresh list</button></div><div id="watches"></div>
+<div class="section-title"><h2>Change alerts</h2></div><div id="alerts"></div>
+</section>
+<section id="page-market" class="page" hidden>
+<div class="page-heading"><div><p class="kicker">VOLUNTARY TRANSFERS</p><h1>Project directory</h1><p class="lead">Find projects voluntarily offered for maintenance, licensing, acquisition or authorized ownership transfer.</p></div><button class="btn secondary" id="toggle-listing">Submit project</button></div>
+<div class="panel" id="listing-panel" hidden><h2>Submit for moderation</h2><p class="muted">Only authorized owners or representatives may submit. An approved listing is not proof of rights or a completed transfer.</p>
+<form id="listing-form" class="form fields"><label>Project name<input name="name" required maxlength="80"></label><label>Listing type<select name="kind"><option value="maintenance">Maintenance</option><option value="acquisition">Acquisition</option><option value="ownership-transfer">Ownership transfer</option><option value="license">Licensing</option></select></label><label>Network<select name="chain" class="chain-select"></select></label><label>Contract or mint<input name="address" required maxlength="100"></label><label>Official website (HTTPS)<input name="website" type="url" required maxlength="500"></label><label>Public authorization evidence (HTTPS)<input name="proof" type="url" required maxlength="500"></label><label class="span-all">Description<textarea name="description" required maxlength="1000" rows="4"></textarea></label><label class="check span-all"><input type="checkbox" name="authorized" required> I am authorized to submit this project and its public information.</label><button class="btn primary" type="submit">Submit for review</button></form></div>
+<div class="section-title"><h2>Published projects</h2><button class="btn secondary small" id="reload-market">Refresh</button></div><div id="projects"></div>
+<div class="section-title"><h2>Your submissions</h2></div><div id="submissions"></div>
+</section>
+<section id="page-preview" class="page" hidden>
+<div class="page-heading"><div><p class="kicker">PRE-SIGNING REVIEW</p><h1>Transaction preview</h1><p class="lead">Simulate a simple unsigned transfer. We never request private keys, seed phrases or signatures.</p></div></div>
+<div class="panel"><form id="preview-form" class="form fields"><label>Network<select name="chain" class="evm-select"></select></label><label>Amount (smallest units)<input name="amount" inputmode="numeric" pattern="[0-9]+" required maxlength="78"></label><label class="span-all">Public sender address<input name="sender" required maxlength="100"></label><label class="span-all">Public recipient address<input name="recipient" required maxlength="100"></label><label class="span-all">Token contract (optional; blank for native transfer)<input name="token" maxlength="100"></label><button class="btn primary" type="submit">Preview unsigned transfer</button></form></div>
+<div id="preview-result" aria-live="polite"></div><div class="caution">Simulation can fail, be incomplete or differ from execution. No funds move in this tool.</div>
+</section>
+<section id="page-native" class="page" hidden>
+<div class="page-heading"><div><p class="kicker">INDEPENDENT NATIVE NETWORK</p><h1>Blockchain explorer</h1><p class="lead">Read-only access to a separately configured, isolated development node.</p></div><span class="pill warning">Development only</span></div>
+<div id="native-status" class="panel"><p class="muted">Checking node configuration…</p></div><div class="panel"><h2>Search native network</h2><form id="native-form" class="form scan-form"><label>Query<select name="action"><option value="block">Block height or hash</option><option value="tx">Transaction hash</option></select></label><label class="grow">Search<input name="q" required maxlength="64"></label><button class="btn primary" type="submit">Search</button></form></div><div id="native-result" aria-live="polite"></div>
+</section>
+<section id="page-api" class="page" hidden>
+<div class="page-heading"><div><p class="kicker">BUILD WITH EVIDENCE</p><h1>Developer API</h1><p class="lead">JSON endpoints for public evidence, private watches and moderated project submissions.</p></div></div>
+<div class="panel"><h2>Read-only scan</h2><pre>POST /api/scan
+Content-Type: application/json
+
+{"chain":"ethereum","address":"0x…"}</pre><h2>Report passport</h2><pre>GET /api/reports/{report_id}</pre><h2>Workspace</h2><pre>POST /api/workspaces
+GET /api/workspace
+Authorization: Bearer &lt;workspace token&gt;</pre><h2>Transaction preview</h2><pre>POST /api/preview
+{"chain":"base","sender":"0x…","recipient":"0x…",
+ "amount":"1000000","token":"0x…"}</pre><p class="muted">Requests are rate limited. Reports are public; workspace data requires its own bearer token.</p></div>
+</section>
+<footer>Chain Observatory · Independent project · Evidence, not investment advice · Development network is not a live currency.</footer>
+</main></div>
+<dialog id="workspace-dialog"><form method="dialog" class="dialog-header"><h2>Workspace</h2><button class="btn secondary small" value="close" aria-label="Close">Close</button></form><p class="muted">A workspace keeps your watches and listings private. Your access token is stored on this device. Save it securely to restore access elsewhere; do not share it.</p>
+<div id="workspace-state"></div><form id="restore-workspace" class="form"><label>Restore workspace with access token<input name="token" type="password" required maxlength="100" autocomplete="off"></label><button class="btn secondary" type="submit">Restore</button></form></dialog>
+</body></html>
