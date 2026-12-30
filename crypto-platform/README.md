@@ -174,8 +174,49 @@ request limits, restrict administrative access, configure persistent volume and
 backups, test browser/device flows, configure provider quotas, add abuse controls,
 review privacy/terms and retention, and conduct an independent security review.
 The standard-library HTTP server is designed for local development/pilot use;
-do not expose it directly to the public internet as-is. The underlying native
-node, wallet and mining integration still need full dependency and node tests.
+do not expose it directly to the public internet as-is. Local native wallet, mining and relay integration have passed pinned-dependency tests; public-network security and readiness remain unverified.
 Do not issue, sell, trade, custodian-hold or list a native coin until network
 security, economic design and applicable legal requirements are independently
 reviewed. No public launch is represented by this source commit.
+
+## Hosted beta (independent from Lovable)
+
+The hosted Worker under `hosted/` uses the shared frontend and a separate D1
+database. It supports the same read-only chain scans, saved report links,
+workspace tokens, manual watch checks and change alerts, moderated directory
+submissions and unsigned EVM preview. A hosted native node is deliberately
+not exposed. Unlike the local Python server, the hosted beta does **not** poll
+watchlists automatically: users select Check now. The configured admin token
+enables moderation API; without it, submissions remain pending. A deployment
+administrator may configure `ADMIN_TOKEN` (64 random hexadecimal characters),
+`GOPLUS_TOKEN` and HTTPS RPC overrides as private environment variables.
+No secrets belong in the repository or browser code.
+
+The hosted beta maintains global and per-IP quotas and bounds request/provider
+response sizes. These are pilot controls, not a complete security audit.
+Reports are unlisted public observations; workspace records are private to
+the bearer. Users must retain their workspace token securely. Do not enter
+personal information, private keys or seed phrases.
+
+Build/test the hosted Worker with Python 3.12 and Node 24:
+
+```sh
+python hosted/build.py /tmp/observatory-worker.mjs
+node --check /tmp/observatory-worker.mjs
+node hosted/test.mjs /tmp/observatory-worker.mjs
+```
+
+The hosted integration uses a fresh local SQLite adapter and synthetic provider
+responses; it verifies four chain paths, cached and shared reports, workspace
+separation, change alerts, moderated publication, unsigned simulation and
+chain-reorganization rejection. The separately installed pinned native
+dependencies were also tested: 104 tests passed, including the independent
+lab's encrypted wallet creation and reload, test mining, signed transfer,
+two-node loopback relay, local RPC dispatch, restart and network segregation.
+Run the new native integration from PC/Source with the pinned requirements:
+
+```sh
+python -m unittest discover -s tests -p 'test_observatory_integration.py' -v
+```
+
+These tests do not prove consensus or public-network production readiness.
