@@ -255,3 +255,16 @@ PQ_LAB = _replace(REGTEST, name='pq-lab', profile_id='sumuww-pq-lab-0.1',
                   genesis=Block(_pq_header, (_pq_tx,)), address_hrp='smwpq', message_magic=b'\xfa\x50\x51\x01')
 _NETWORKS[PQ_LAB.name] = PQ_LAB
 NETWORK_NAMES = tuple(_NETWORKS) + ('sumuww',)
+
+# Aetheris local laboratory: independent genesis, no spendable genesis allocation.
+# The existing upstream profiles and consensus schedules remain unchanged.
+_aetheris_message = b'Aetheris isolated laboratory v1 - no monetary value'
+_aetheris_tx = Transaction(1, (TxInput(bytes(32), 0xffffffff, b'\x00' + _aetheris_message),),
+                           (TxOutput(0, b'\x6a' + bytes([len(_aetheris_message)]) + _aetheris_message),))
+_aetheris_root, _ = merkle_root([_aetheris_tx.txid()])
+_aetheris_header = Header(1, bytes(32), _aetheris_root, GENESIS_TIME, REGTEST_BITS, 1)
+AETHERIS_LAB = _replace(REGTEST, name='aetheris-lab', profile_id='aetheris-isolated-lab-v1',
+                        genesis=Block(_aetheris_header, (_aetheris_tx,)),
+                        address_hrp='aetherislab', message_magic=bytes.fromhex('a37e4101'))
+_NETWORKS[AETHERIS_LAB.name] = AETHERIS_LAB
+NETWORK_NAMES = tuple(_NETWORKS) + ('sumuww',)
