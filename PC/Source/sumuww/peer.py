@@ -27,6 +27,7 @@ from .chain import Chain
 from .errors import InvalidBlock, UnsupportedFeature, ValidationError
 from .primitives import check_pow
 from .profiles import get_network
+from .lab_transport import LAB_NAME, require_lab_transport, require_loopback
 from .privacy import Transport, overlay_host, settings as privacy_settings
 from .lan_discovery import LanDiscovery
 from .dht_discovery import DhtDiscovery, DEFAULT_ROUTERS
@@ -243,6 +244,15 @@ class PeerNode:
                  dht_round_timeout=20, dht_clock=None, privacy=None, privacy_router_factory=None,
                  outgoing_target=None, boundary_activation=None, public_peer_policy=None, pq_link_activation=None, pq_identity=None, pq_auto=True, pq_upgrade=None):
         self.network = get_network(network)
+        if self.network.name == LAB_NAME:
+            require_lab_transport(self.network.name, allow_lan=allow_lan,
+                                  allow_internet=allow_internet, auto_address=auto_address,
+                                  advertised_endpoint=advertised_endpoint,
+                                  bootstrap_seeds=bootstrap_seeds, bootstrap_peers=bootstrap_peers,
+                                  dht_enabled=dht_enabled,
+                                  privacy_mode=(privacy or {}).get('mode', 'direct'))
+            require_loopback(host)
+            discover_peers, discovery_scope, dht_enabled = False, 'loopback', False
         self.public_peer_policy = self.network.name == 'dora' if public_peer_policy is None else public_peer_policy
         if self.public_peer_policy:
             if max_peers is None:

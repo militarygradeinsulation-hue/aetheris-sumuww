@@ -14,6 +14,7 @@ import time
 from . import __version__
 from .peer import PUBLIC_CONNECTION_LIMIT, PUBLIC_OUTGOING_TARGET, PeerNode, _endpoint
 from .profiles import NETWORK_NAMES, get_network
+from .lab_transport import require_lab_transport
 from .bootstrap import load_bootstrap
 from .self_address import DEFAULT_PORT
 from .wallet_paths import reject_wallet_overwrite
@@ -90,6 +91,10 @@ async def serve(options):
     allow_lan = getattr(options, 'allow_lan', False)
     allow_internet = getattr(options, 'allow_internet', False)
     network = get_network(getattr(options, 'network', None) or ('dora' if allow_internet else 'regtest'))
+    require_lab_transport(network.name, allow_lan=allow_lan, allow_internet=allow_internet,
+                          auto_address=getattr(options, 'auto_address', False),
+                          advertised_endpoint=getattr(options, 'advertise', None),
+                          bootstrap_manifest=getattr(options, 'bootstrap_manifest', None))
     host, port = endpoint(options.listen, allow_lan=allow_lan, allow_internet=allow_internet, for_listen=True)
     advertised = public_contact(getattr(options, 'advertise', None), options.listen,
                                 allow_lan=allow_lan, allow_internet=allow_internet)
